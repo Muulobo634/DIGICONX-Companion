@@ -78,6 +78,7 @@
     .exhibitor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .company-card { min-width: 0; padding: 19px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 2px 6px rgba(34,54,43,.015); transition: transform .18s ease, box-shadow .18s ease; }
     .company-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .load-more { grid-column: 1 / -1; min-height: 40px; justify-self: center; padding: 0 20px; }
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .company-identity { display: flex; min-width: 0; align-items: center; gap: 11px; }
     .company-logo { display: grid; place-items: center; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 13px; font-size: 14px; font-weight: 850; letter-spacing: -.05em; }
@@ -272,24 +273,11 @@
 
   <script>
     "use strict";
-    const exhibitors = [
-      { id: "active-ritech", name: "株式会社アクティブリテック", categories: ["XR", "メタバース"], initials: "AR", logo: "logo-purple", description: "3Dスキャンと3DGSで現実空間をデジタル化し、XRや映像などのコンテンツ制作を支援。", tags: ["3Dスキャン", "3DGS", "デジタルツイン"], fullDescription: "XGRIDSの3Dスキャナーと3D Gaussian Splattingを活用し、現実空間のデータ化から、VR・AR、メタバース、ゲーム、映像制作や業務システムへの活用まで一貫して支援します。" },
-      { id: "euphonic", name: "株式会社ユーフォニック", categories: ["XR", "メタバース", "AI", "ゲーム", "アニメ・映像", "イベント企画・制作"], initials: "EU", logo: "logo-green", description: "映像・3DCG制作の経験を生かし、XRデバイスやAIを組み合わせた体験を開発。", tags: ["映像制作", "3DCG", "AIエージェント"], fullDescription: "1987年の創立以来、映像、3DCG、Web、XR、ゲームなどのコンテンツを制作。AIエージェントやガウシアンスプラッティングなどの新技術も活用し、企画から開発・運用まで対応しています。" },
-      { id: "episotech", name: "エピソテック株式会社", categories: ["AI", "XR"], initials: "EP", logo: "logo-orange", description: "作業動画からAIが手順書を作成。スマートグラスやARで現場の学びを支援。", tags: ["生成AI", "手順書", "スマートグラス"], fullDescription: "作業を撮影した動画からAIが手順や注意点を整理し、手順書を作成するサービスを提供。既存の文書を取り込み、スマートグラスやスマートフォンのARでも参照できます。" },
-      { id: "happylife-creators", name: "HappyLifeCreators株式会社", categories: ["AI", "XR"], initials: "HC", logo: "logo-blue", description: "ソフトウェア、ハードウェア、クラウド、AIを組み合わせたシステム開発。", tags: ["システム開発", "IoT", "スマートグラス"], fullDescription: "製造、建設、医療福祉、教育、自治体など幅広い分野で、課題に合わせたシステムを企画・開発。スマートグラスの知見を生かしたウェアラブル機器やIoT連携にも対応します。" },
-      { id: "virtual-kurayoshi", name: "鳥取県倉吉市（バーチャル倉吉）", categories: ["メタバース", "イベント企画・制作"], initials: "倉", logo: "logo-teal", description: "倉吉の歴史的な町並みや文化をVRChatのワールドで体験できる地域コンテンツ。", tags: ["地域コンテンツ", "VRChat", "観光"], fullDescription: "倉吉市の歴史的町並みや地域文化をVRChat上に再現。体験会や自治体間の交流イベントを続け、メタバースを地域の魅力発信や学びの場として活用しています。" },
-      { id: "metai", name: "合同会社MetAI", categories: ["AI", "XR", "ゲーム", "アニメ・映像"], initials: "MA", logo: "logo-pink", description: "画像・動画・3D・音声などを扱う、ローカル環境向け生成AIの導入を支援。", tags: ["生成AI", "オンプレミス", "画像・動画"], fullDescription: "お客様のPCやサーバー内で動作する生成AI環境を提供。画像、動画、3D、音声、漫画などの生成や、導入後の研修・運用を支援しています。" },
-      { id: "ouen", name: "OUEN株式会社", categories: ["AI"], initials: "OU", logo: "logo-orange", description: "学習データが少ない現場にも対応する、外観検査向けAIソフトウェア。", tags: ["外観検査", "画像認識", "製造業"], fullDescription: "学習データ不要の異常検知を含む複数のAI方式を備えた外観検査ソフトウェアを開発。ノーコードで検査工程を組み立て、製造現場での品質確認を支援します。" },
-      { id: "wark", name: "株式会社WARK", categories: ["XR", "メタバース", "AI", "ゲーム", "アニメ・映像", "イベント企画・制作"], initials: "WK", logo: "logo-purple", description: "企画から制作・開発・配信まで、デジタルコンテンツ制作を一貫して支援。", tags: ["XRコンテンツ", "映像制作", "教育"], fullDescription: "教育分野で培ったコンテンツ設計力を生かし、XR・AR、生成AIを活用した制作、アプリやシステム開発、映像撮影・配信などを幅広く手がけています。" },
-      { id: "motomachi-lab", name: "元町デジタルものづくりラボ", categories: ["AI", "ゲーム"], initials: "元", logo: "logo-blue", description: "ゲーム技術と火災シミュレーションを組み合わせた消防・防災体験を開発。", tags: ["ゲーム開発", "防災教育", "シミュレーション"], fullDescription: "Unityと火災シミュレーションを連携した「SOKYU: OPERATION RESCUE BLAZE SERIES」を開発。ゲームの体験を消防訓練や防災教育に生かすことを目指しています。" },
-      { id: "agworks", name: "有限会社エージーワークス", categories: ["XR"], initials: "AG", logo: "logo-green", description: "Webと3Dを活用し、商品を体験できるシミュレーターやショールームを開発。", tags: ["3Dシミュレーター", "AR", "Web"], fullDescription: "商品の色や素材を画面上で組み合わせられる3Dシミュレーターや、Web上のバーチャルショールーム、ARコンテンツをオーダーメイドで構築します。" },
-      { id: "mountain-studio", name: "株式会社マウンテンスタジオ", categories: ["AI", "ゲーム", "アニメ・映像"], initials: "MS", logo: "logo-pink", description: "デザイン性の高い映像制作と、ローカルAIを活用した映像制作工程を提案。", tags: ["映像制作", "3DCG", "ローカルAI"], fullDescription: "ゲーム映像や企業映像などを、構図や色、動きまで設計して制作。3DCGとローカル環境のAIを組み合わせ、制作データを外部に出さないワークフローにも対応します。" },
-      { id: "metadata", name: "メタデータ株式会社", categories: ["AI"], initials: "MD", logo: "logo-teal", description: "根拠を確認しながら改善できる、日本語に強い社内向けRAG生成AI。", tags: ["生成AI", "RAG", "自然言語処理"], fullDescription: "検索やテキスト分析の技術を基に、回答の根拠確認と品質評価を備えたRAG製品「ChatBrid」を提供。社内ネットワーク内で完結する構成にも対応します。" },
-      { id: "spincut-dj", name: "SpinCutDJ", categories: ["メタバース", "イベント企画・制作"], initials: "DJ", logo: "logo-orange", description: "DJプレイをバーチャルステージへ配信し、アバターで一緒に楽しめるサービス。", tags: ["音楽", "ライブ配信", "アバター"], fullDescription: "iPadでのミックスやスクラッチをSpinCut Worldへライブ配信。視聴者はブラウザーから参加し、アバターを選んで離れた場所の仲間とDJプレイを楽しめます。" },
-      { id: "hakase", name: "株式会社博士.com", categories: ["AI", "アニメ・映像"], initials: "博", logo: "logo-blue", description: "AIナレーションやテンプレートを使った動画編集と、動画活用を支援。", tags: ["動画制作", "AIナレーション", "動画配信"], fullDescription: "ブラウザーで使える動画編集ツール「メディア博士」を提供。動画の企画・制作から、社内研修や商品紹介向けの動画配信サイト構築、活用支援まで対応します。" },
-      { id: "customedia", name: "株式会社カスタメディア", categories: ["AI"], initials: "CM", logo: "logo-purple", description: "文章からサービスの試作品を作成できるAI開発ツールを提供。", tags: ["AI開発", "試作", "マッチング"], fullDescription: "作りたいサービスを文章で伝えると画面やデータベースの土台を生成する開発ツール「S-MASE」を提供。試作・検証から本番開発、公開後の改善まで支援します。" }
-    ];
-    const categories = ["すべて", "AI", "XR", "メタバース", "ゲーム", "アニメ・映像", "イベント企画・制作"];
+    let exhibitors = [];
+    let categories = ["すべて"];
+    const exhibitorSearchIndex = new Map();
+    const pageSize = 50;
+    let visibleResultCount = pageSize;
     const storageKey = "digiconx-companion-v1";
     const defaultCompanyData = () => ({ favorite: false, visited: false, researchNotes: "", memo: "", rating: 0, answers: [], questions: [] });
     const defaultQuestions = [
@@ -363,18 +351,37 @@
         `<button class="chip${activeCategory === category ? " active" : ""}" type="button" data-category="${escapeHTML(category)}">${escapeHTML(category)}</button>`
       ).join("");
     }
-    function renderDirectory() {
+    function indexExhibitors() {
+      const availableCategories = new Set();
+      exhibitorSearchIndex.clear();
+      exhibitors.forEach(company => {
+        const companyCategories = Array.isArray(company.categories) ? company.categories : [];
+        const tags = Array.isArray(company.tags) ? company.tags : [];
+        companyCategories.forEach(category => availableCategories.add(category));
+        exhibitorSearchIndex.set(company.id, {
+          name: company.name.toLowerCase(),
+          categories: companyCategories.join(" ").toLowerCase(),
+          searchable: [company.name, ...companyCategories, company.description, ...tags].join(" ").toLowerCase()
+        });
+      });
+      categories = ["すべて", ...Array.from(availableCategories).sort((left, right) => left.localeCompare(right, "ja"))];
+      if (!categories.includes(activeCategory)) activeCategory = "すべて";
+    }
+    function renderDirectory(resetVisibleCount = false) {
+      if (resetVisibleCount) visibleResultCount = pageSize;
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const status = document.getElementById("statusFilter").value;
       const filtered = exhibitors.filter(company => {
         const data = companyState(company.id);
-        const matchesText = [company.name, ...company.categories, company.description, ...company.tags].join(" ").toLowerCase().includes(query);
+        const searchData = exhibitorSearchIndex.get(company.id);
+        const matchesText = !query || searchData.name.includes(query) || searchData.categories.includes(query) || searchData.searchable.includes(query);
         const matchesCategory = activeCategory === "すべて" || company.categories.includes(activeCategory);
         const matchesStatus = status === "all" || (status === "saved" && data.favorite) || (status === "visited" && data.visited);
         return matchesText && matchesCategory && matchesStatus;
       });
       document.getElementById("resultsCount").textContent = `${filtered.length} / ${exhibitors.length} 件の出展者を表示`;
-      document.getElementById("exhibitorGrid").innerHTML = filtered.length ? filtered.map(company => {
+      const visible = filtered.slice(0, visibleResultCount);
+      const cards = visible.map(company => {
         const data = companyState(company.id);
         return `<article class="company-card">
           <div class="card-top">
@@ -393,7 +400,13 @@
             <button class="details-link" type="button" data-action="open" data-id="${company.id}">詳細・メモ <span aria-hidden="true">→</span></button>
           </div>
         </article>`;
-      }).join("") : `<div class="empty-state">条件に一致する出展者はいません。<br>検索語やカテゴリを変えてお試しください。</div>`;
+      }).join("");
+      const moreButton = filtered.length > visible.length
+        ? `<button class="small-button load-more" type="button" data-action="load-more">さらに表示（${filtered.length - visible.length}件）</button>`
+        : "";
+      document.getElementById("exhibitorGrid").innerHTML = filtered.length
+        ? cards + moreButton
+        : `<div class="empty-state">条件に一致する出展者はいません。<br>検索語やカテゴリを変えてお試しください。</div>`;
       updateStats();
     }
     function renderDetail(id) {
@@ -509,12 +522,17 @@
       if (categoryButton) {
         activeCategory = categoryButton.dataset.category;
         renderCategories();
-        renderDirectory();
+        renderDirectory(true);
         return;
       }
       const actionButton = event.target.closest("[data-action]");
       if (!actionButton) return;
       const { action, id } = actionButton.dataset;
+      if (action === "load-more") {
+        visibleResultCount += pageSize;
+        renderDirectory();
+        return;
+      }
       if (action === "back") {
         currentCompanyId = null;
         document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
@@ -533,8 +551,8 @@
       if (currentCompanyId === id && document.getElementById("detailPage").classList.contains("active")) renderDetail(id);
       if (document.getElementById("summaryPage").classList.contains("active")) renderSummary();
     });
-    document.getElementById("searchInput").addEventListener("input", renderDirectory);
-    document.getElementById("statusFilter").addEventListener("change", renderDirectory);
+    document.getElementById("searchInput").addEventListener("input", () => renderDirectory(true));
+    document.getElementById("statusFilter").addEventListener("change", () => renderDirectory(true));
     document.addEventListener("input", event => {
       const field = event.target.dataset.field;
       const answerIndex = event.target.dataset.answer;
@@ -567,8 +585,25 @@
       companyState(form.dataset.id).questions.push({ text: question, answer: "" });
       if (saveState()) renderDetail(form.dataset.id);
     });
-    renderCategories();
-    renderDirectory();
+    async function loadExhibitors() {
+      try {
+        const response = await fetch("./exhibitors.json", { cache: "no-store" });
+        if (!response.ok) throw new Error(`exhibitors.jsonの読み込みに失敗しました (HTTP ${response.status})`);
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error("exhibitors.jsonの形式が不正です");
+        exhibitors = data;
+        indexExhibitors();
+        renderCategories();
+        renderDirectory();
+      } catch (error) {
+        console.error("出展者データを読み込めませんでした。", error);
+        document.getElementById("resultsCount").textContent = "出展者データを読み込めませんでした";
+        document.getElementById("exhibitorGrid").innerHTML = '<div class="empty-state">exhibitors.json を読み込めませんでした。<br>アプリをHTTPサーバー経由で開いてください。</div>';
+        document.getElementById("totalCount").textContent = "0";
+      }
+    }
+
+    loadExhibitors();
   </script>
 </body>
 </html>
